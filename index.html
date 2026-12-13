@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yamin Liang — Design Systems for Medical Software</title>
+<meta name="description" content="I turn messy medical software interfaces into design systems: specs, components, and AI prompt rules teams actually follow." />
+<meta property="og:title" content="Yamin Liang — Design Systems for Medical Software" />
+<meta property="og:site_name" content="Yamin Liang" />
+<meta property="og:description" content="Design systems for medical software. 12 years in ToB interfaces, 6 in healthcare IT." />
+<meta property="og:type" content="profile" />
+<style>
+/* When this page is embedded as a preview (Figma profile, link unfurls), hide the host review overlay. */
+iframe[src*="comment.doubao.link"],
+iframe[data-src*="comment.doubao.link"] { display: none !important; }
+:root {
+  --ink: #1a1a1a;
+  --mute: #666;
+  --line: #e6e6e6;
+  --brand: #4a90e2;
+  --brand-deep: #2e62b8;
+  --bg: #f0f0f0;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.who {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.who strong { font-size: 17px; font-weight: 600; letter-spacing: 0.2px; }
+.who span { font-size: 13px; color: var(--mute); }
+.topbar a {
+  font-size: 13px;
+  color: var(--brand);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(74,144,226,0.4);
+  padding-bottom: 1px;
+}
+.topbar a:hover { color: var(--brand-deep); border-bottom-color: var(--brand-deep); }
+
+.hero { padding: 44px 0 8px; }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.hero p {
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #333;
+  max-width: 720px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 26px 28px;
+  margin-top: 18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.card ul { margin: 0; padding-left: 18px; }
+.card li { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+.card li:last-child { margin-bottom: 0; }
+.card p { margin: 0 0 10px; font-size: 15.5px; }
+.card p:last-child { margin-bottom: 0; }
+
+.work { display: grid; gap: 12px; }
+.work a {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+.work a:hover { border-color: #c8c8c8; background: #fafafa; }
+.work .t { display: block; font-size: 15.5px; color: var(--ink); font-weight: 600; }
+.work .d { display: block; margin-top: 4px; font-size: 13.5px; color: var(--mute); }
+.work .go { display: block; margin-top: 8px; font-size: 13.5px; color: var(--brand); }
+
+.offer { display: grid; gap: 18px; }
+.offer h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.offer .dur {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  color: var(--mute);
+  letter-spacing: 0.3px;
+}
+.offer p { margin: 0; font-size: 15px; color: #333; }
+.note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+
+.evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 10px; }
+.evidence div { padding: 12px 14px; background: #f7fafd; border-radius: 10px; }
+.evidence b { display: block; font-size: 20px; font-weight: 600; color: var(--brand-deep); letter-spacing: -0.2px; }
+.evidence span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+
+.contact { display: grid; gap: 8px; }
+.contact a, .contact span { font-size: 15px; }
+.contact a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(74,144,226,0.4); padding-bottom: 1px; }
+.contact a:hover { color: var(--brand-deep); border-bottom-color: var(--brand-deep); }
+.contact .label { display: inline-block; min-width: 88px; color: var(--mute); font-size: 13px; }
+
+footer {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: #8a8a8a;
+  line-height: 1.7;
+}
+footer a { color: var(--mute); }
+
+@media (max-width: 640px) {
+  .wrap { padding: 20px 16px 56px; }
+  .card { padding: 22px 18px; }
+  .hero { padding-top: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="who">
+      <strong>Yamin Liang</strong>
+      <span>Visual &amp; interaction designer</span>
+    </div>
+    <a href="https://4kkumf6n50sb9.doubao.link/app/app_17h2f0x5u84" target="_blank" rel="noopener">中文作品集 →</a>
+  </div>
+
+  <section class="hero">
+    <h1>Design systems for medical software</h1>
+    <p>I turn messy medical software interfaces into design systems: specs, components, and AI prompt rules teams actually follow.</p>
+  </section>
+
+  <section class="card">
+    <h2>Who this is for</h2>
+    <ul>
+      <li>Health-tech and medical software teams whose product lines look and behave differently from each other.</li>
+      <li>ToB products whose UI grew faster than their rules — five versions of the same button, charts colored by taste.</li>
+      <li>Teams using AI to draft pages, who need those pages to stay on spec instead of drifting.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>See the work</h2>
+    <div class="work">
+      <a href="https://www.figma.com/community/file/1713195666059893501" target="_blank" rel="noopener">
+        <span class="t">Nurse Handover — Design System &amp; Components</span>
+        <span class="d">Built inside a real hospital information system. One workflow: the nurse-to-nurse shift handover. 25 color tokens, 11 components, two 1440×900 screens.</span>
+        <span class="go">Open on Figma Community →</span>
+      </a>
+      <a href="https://4kkumf6n50sb9.doubao.link/app/app_17h2f0x5u84" target="_blank" rel="noopener">
+        <span class="t">Portfolio — visual walkthrough</span>
+        <span class="d">Six years of medical interface work: design system, tokens, prompt handbook, business line screens. Written in Chinese, images carry most of it.</span>
+        <span class="go">Open the portfolio →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What I offer</h2>
+    <div class="offer">
+      <div>
+        <h3>Design system audit</h3>
+        <span class="dur">About 2 weeks</span>
+        <p>I review your tokens, components, chart colors and layout patterns. You get a written report: what is inconsistent, what to fix first, and the rules that stop it coming back.</p>
+      </div>
+      <div>
+        <h3>Design system build</h3>
+        <span class="dur">4–8 weeks, depending on product size</span>
+        <p>Color and type tokens, core components with documentation, one chart palette with semantic rules, layout templates, and the written spec that ties them together.</p>
+      </div>
+      <div>
+        <h3>AI prompt handbook</h3>
+        <span class="dur">2–4 weeks</span>
+        <p>Prompt templates matched to your design system, plus a review checklist, so AI-drafted pages fail review the moment they invent a color or a component.</p>
+      </div>
+    </div>
+    <p class="note">Indicative ranges are shared after a short scoping call, once I know the product size and how much of the work is writing versus design.</p>
+  </section>
+
+  <section class="card">
+    <h2>Evidence</h2>
+    <p style="margin-bottom:16px;color:#666;font-size:13.5px">From one working system, built and used in production demos:</p>
+    <div class="evidence">
+      <div><b>30</b><span>product demo packages</span></div>
+      <div><b>59</b><span>demo HTML pages</span></div>
+      <div><b>746</b><span>asset files, 736 icons</span></div>
+      <div><b>15 + 3</b><span>layout templates, header variants</span></div>
+      <div><b>30 / 24</b><span>components, documented</span></div>
+      <div><b>~56</b><span>AI prompt templates</span></div>
+      <div><b>5</b><span>business lines on one system</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How we work</h2>
+    <ul>
+      <li>Async first. No standing meetings.</li>
+      <li>Everything in writing: decisions, changes, reasons.</li>
+      <li>A written reply within 48 hours.</li>
+      <li>Weekly written summary of what changed and what is next.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div><span class="label">Email</span><a href="mailto:13641062799@qq.com">13641062799@qq.com</a></div>
+      <div><span class="label">WeChat</span><span>liang_guagua</span></div>
+      <div><span class="label">Figma</span><a href="https://www.figma.com/community/file/1713195666059893501" target="_blank" rel="noopener">Community profile &amp; files</a></div>
+    </div>
+  </section>
+
+  <footer>
+    Based in Beijing, China. Working async across time zones.<br />
+    Sample data in all published files is fictional and de-identified.
+  </footer>
+
+</div>
+<script>
+(function () {
+  function strip() {
+    var frames = document.querySelectorAll("iframe");
+    for (var i = 0; i < frames.length; i++) {
+      var f = frames[i];
+      var src = f.src || f.getAttribute("src") || f.getAttribute("data-src") || "";
+      if (src.indexOf("comment.doubao.link") > -1) {
+        var el = f, up = 0;
+        while (el.parentElement && up < 3) { el = el.parentElement; up++; }
+        if (el && el !== document.body) { el.remove(); } else { f.remove(); }
+      }
+    }
+  }
+  strip();
+  setInterval(strip, 1000);
+})();
+</script>
+</body>
+</html>
